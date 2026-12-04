@@ -1,3 +1,0 @@
-В domain/TaxResult.java, конструктор — баг (в истории сохранялся бы отрицательный год):
-    this.year =- year;     // было
-    this.year = year;      // должно быть
