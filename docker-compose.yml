@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     volumes:
-      - ./db/init:/docker-entrypoint-initdb.d:ro   # *.sql выполняются при первом старте
+      - ./db/init:/docker-entrypoint-initdb.d:ro
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d var15"]
@@ -22,11 +22,11 @@ services:
       db:
         condition: service_healthy
     environment:
-      # хост "db" = имя сервиса в сети compose
+
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/var15
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_SQL_INIT_MODE: never      # схему создаёт СУБД, не приложение
+      SPRING_SQL_INIT_MODE: never
     ports:
       - "8080:8080"
 
