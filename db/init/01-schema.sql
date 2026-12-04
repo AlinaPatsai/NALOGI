@@ -1,4 +1,3 @@
--- Схема восстановлена по DAO. Если в проекте уже есть schema.sql — подставь его вместо этого файла.
 CREATE TABLE IF NOT EXISTS role (
     id   SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE
